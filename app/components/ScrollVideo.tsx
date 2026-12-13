@@ -13,12 +13,14 @@ import { useLanguage } from "../lib/language";
 
 type ScrollVideoProps = {
   src: string;
+  mobileSrc?: string;
   label: string;
 };
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
+const VIDEO_FRAME_RATE = 24;
 
-export default function ScrollVideo({ src, label }: ScrollVideoProps) {
+export default function ScrollVideo({ src, mobileSrc, label }: ScrollVideoProps) {
   const { language, copy } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -78,14 +80,18 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
 
     const seekToLatestTime = () => {
       seekFrameRef.current = null;
+      const targetTime = Math.min(
+        video.duration,
+        Math.round(desiredTimeRef.current * VIDEO_FRAME_RATE) / VIDEO_FRAME_RATE,
+      );
       if (
         video.seeking ||
         video.readyState < HTMLMediaElement.HAVE_METADATA ||
-        Math.abs(video.currentTime - desiredTimeRef.current) < 0.01
+        Math.abs(video.currentTime - targetTime) < 0.5 / VIDEO_FRAME_RATE
       ) {
         return;
       }
-      video.currentTime = desiredTimeRef.current;
+      video.currentTime = targetTime;
     };
 
     const requestSeek = () => {
@@ -108,6 +114,7 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
       ) {
         video.pause();
         updateOverlay(0);
+        const isMobile = window.matchMedia("(max-width: 760px)").matches;
         context = gsap.context(() => {
           const playhead = { time: 0 };
           gsap.fromTo(
@@ -127,7 +134,7 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
                 end: () => `+=${window.innerHeight * 5}`,
                 pin: stage,
                 pinSpacing: true,
-                scrub: 0.45,
+                scrub: isMobile ? true : 0.45,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
               },
@@ -156,6 +163,13 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
     video.addEventListener("error", onError);
     video.addEventListener("seeked", onSeeked);
 
+    const source =
+      mobileSrc && window.matchMedia("(max-width: 760px)").matches
+        ? mobileSrc
+        : src;
+    video.src = source;
+    video.load();
+
     if (video.readyState >= HTMLMediaElement.HAVE_METADATA) onMetadata();
 
     return () => {
@@ -169,7 +183,7 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
       context?.revert();
       video.pause();
     };
-  }, []);
+  }, [mobileSrc, src]);
 
   return (
     <section

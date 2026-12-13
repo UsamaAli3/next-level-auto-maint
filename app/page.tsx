@@ -17,6 +17,7 @@ export default function Home() {
     <main>
       <ScrollVideo
         src="/videos/scroll-video-scrub.mp4"
+        mobileSrc="/videos/scroll-video-mobile.mp4"
         label={copy.video.label}
       />
 
