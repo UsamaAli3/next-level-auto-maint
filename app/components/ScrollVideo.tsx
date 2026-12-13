@@ -29,7 +29,6 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
   const endingCopyRef = useRef<HTMLDivElement>(null);
   const desiredTimeRef = useRef(0);
   const seekFrameRef = useRef<number | null>(null);
-  const [isReady, setIsReady] = useState(false);
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
@@ -96,7 +95,6 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
     };
 
     const onSeeked = () => {
-      setIsReady(true);
       updateOverlay();
       requestSeek();
     };
@@ -141,27 +139,27 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
     };
 
     const onMetadata = () => {
-      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-        setIsReady(true);
+      if (
+        video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA &&
+        Number.isFinite(video.duration) &&
+        video.duration > 0
+      ) {
+        video.currentTime = Math.min(0.001, video.duration);
       }
       initializeScrollAnimation();
     };
 
-    const onLoadedData = () => setIsReady(true);
     const onError = () => setHasError(true);
 
     video.pause();
     video.addEventListener("loadedmetadata", onMetadata);
-    video.addEventListener("loadeddata", onLoadedData);
     video.addEventListener("error", onError);
     video.addEventListener("seeked", onSeeked);
 
     if (video.readyState >= HTMLMediaElement.HAVE_METADATA) onMetadata();
-    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) onLoadedData();
 
     return () => {
       video.removeEventListener("loadedmetadata", onMetadata);
-      video.removeEventListener("loadeddata", onLoadedData);
       video.removeEventListener("error", onError);
       video.removeEventListener("seeked", onSeeked);
       if (seekFrameRef.current !== null) {
@@ -183,7 +181,7 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
       <div className="video-stage" id="sequence" ref={stageRef}>
         <video
           ref={videoRef}
-          className={`sequence-video${isReady ? " is-ready" : ""}`}
+          className="sequence-video"
           src={src}
           muted
           playsInline
