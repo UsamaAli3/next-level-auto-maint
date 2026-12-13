@@ -32,7 +32,7 @@ export default function ServicesPage() {
           <h1>{copy.services.heroTitleFirst}<br /><em>{copy.services.heroTitleSecond}</em></h1>
           <p>{copy.services.heroDescription}</p>
           <Link className="button button-accent" href="#services-list">
-            {copy.services.explore} <span aria-hidden="true">↓</span>
+            {copy.services.explore} <ArrowIcon direction="down" />
           </Link>
         </div>
         <div className="subpage-hero-meta">
@@ -70,7 +70,7 @@ export default function ServicesPage() {
                 <div className="service-card-bottom">
                   <span>{tag}</span>
                   <Link href="/contact" aria-label={`${copy.services.enquire} ${title}`}>
-                    <ArrowIcon diagonal />
+                    <ArrowIcon direction="diagonal" />
                   </Link>
                 </div>
               </SpotlightCard>
@@ -90,7 +90,7 @@ export default function ServicesPage() {
         <p className="eyebrow"><span /> {copy.services.ctaEyebrow}</p>
         <h2>{copy.services.ctaTitle}</h2>
         <Link className="button button-accent" href="/contact">
-          {copy.services.talk} <span aria-hidden="true">↗</span>
+          {copy.services.talk} <ArrowIcon direction="diagonal" />
         </Link>
       </section>
 

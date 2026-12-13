@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { FiInstagram, FiMapPin, FiPhone } from "react-icons/fi";
 import ArrowIcon from "./components/ArrowIcon";
 import Reveal from "./components/Reveal";
 import ScrollVideo from "./components/ScrollVideo";
@@ -21,7 +22,7 @@ export default function Home() {
 
       <section className="trust-strip" aria-label={copy.home.trustLabel}>
         <div className="trust-item">
-          <span className="trust-icon instagram-symbol" aria-hidden="true">◎</span>
+          <span className="trust-icon instagram-symbol" aria-hidden="true"><FiInstagram /></span>
           <span>
             <strong>{copy.home.followers}</strong>
             <small>{copy.home.followWork}</small>
@@ -37,14 +38,14 @@ export default function Home() {
         </div>
         <span className="trust-divider" aria-hidden="true" />
         <div className="trust-item trust-location">
-          <span className="trust-icon" aria-hidden="true">⌖</span>
+          <span className="trust-icon" aria-hidden="true"><FiMapPin /></span>
           <span>
             <strong>{copy.home.location}</strong>
             <small>{copy.home.industrial}</small>
           </span>
         </div>
         <a className="trust-link" href={siteDetails.mapUrl} target="_blank" rel="noreferrer">
-          {copy.home.directions} <ArrowIcon diagonal />
+          {copy.home.directions} <ArrowIcon direction="diagonal" />
         </a>
       </section>
 
@@ -86,8 +87,8 @@ export default function Home() {
           />
           <span className="instagram-card-shade" />
           <span className="instagram-card-top">
-            <span className="instagram-mark" aria-hidden="true">◎</span>
-            <span>{copy.home.followAlong} <ArrowIcon diagonal /></span>
+            <span className="instagram-mark" aria-hidden="true"><FiInstagram /></span>
+            <span>{copy.home.followAlong} <ArrowIcon direction="diagonal" /></span>
           </span>
           <span className="instagram-card-bottom">
             <strong>{siteDetails.instagramHandle}</strong>
@@ -113,10 +114,10 @@ export default function Home() {
           <p className="visit-address">{copy.home.address}</p>
           <div className="visit-actions">
             <a className="button button-light" href={siteDetails.mapUrl} target="_blank" rel="noreferrer">
-              {copy.home.directionsButton} <ArrowIcon diagonal />
+              {copy.home.directionsButton} <ArrowIcon direction="diagonal" />
             </a>
             <Link className="visit-phone" href="/contact">
-              <span className="phone-icon" aria-hidden="true">↗</span>
+              <span className="phone-icon" aria-hidden="true"><FiPhone /></span>
               <span><small>{copy.home.contactTeam}</small><strong>{copy.home.getInTouch}</strong></span>
             </Link>
           </div>

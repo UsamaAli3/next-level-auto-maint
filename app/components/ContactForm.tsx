@@ -5,6 +5,7 @@ import { Input } from "./ui/input";
 import { Select } from "./ui/select";
 import { Textarea } from "./ui/textarea";
 import { useLanguage } from "../lib/language";
+import ArrowIcon from "./ArrowIcon";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
@@ -97,7 +98,7 @@ export default function ContactForm() {
       <div className="form-submit-row">
         <button className="button button-accent" type="submit" disabled={status === "sending"}>
           {status === "sending" ? copy.form.sending : copy.form.submit}
-          <span aria-hidden="true">↗</span>
+          <ArrowIcon direction="diagonal" />
         </button>
         <p className={`form-notice form-notice-${status}`} role="status" aria-live="polite">
           {notice}

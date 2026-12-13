@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { FiInstagram } from "react-icons/fi";
+import ArrowIcon from "../components/ArrowIcon";
 import Reveal from "../components/Reveal";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
@@ -44,7 +46,7 @@ export default function AboutPage() {
         <Reveal className="about-intro-copy" delay={0.12}>
           <p>{copy.about.introFirst}</p>
           <p>{copy.about.introSecond}</p>
-          <Link className="text-link" href="/contact">{copy.about.talk} <span aria-hidden="true">↗</span></Link>
+          <Link className="text-link" href="/contact">{copy.about.talk} <ArrowIcon direction="diagonal" /></Link>
         </Reveal>
       </section>
 
@@ -64,7 +66,7 @@ export default function AboutPage() {
           <p className="eyebrow"><span /> {copy.about.noteEyebrow}</p>
           <h2>{copy.about.noteTitle}</h2>
           <p>{copy.about.noteDescription}</p>
-          <Link className="text-link text-link-light" href="/contact">{copy.about.letsTalk} <span aria-hidden="true">↗</span></Link>
+          <Link className="text-link text-link-light" href="/contact">{copy.about.letsTalk} <ArrowIcon direction="diagonal" /></Link>
         </Reveal>
       </section>
 
@@ -82,7 +84,7 @@ export default function AboutPage() {
                   <h3>{principle.title}</h3>
                   <p>{principle.text}</p>
                 </div>
-                <span className="principle-arrow" aria-hidden="true">↗</span>
+                <ArrowIcon direction="diagonal" className="principle-arrow" />
               </article>
             </Reveal>
           ))}
@@ -96,7 +98,7 @@ export default function AboutPage() {
               <h2>{copy.about.servicesTitle}</h2>
           </div>
           <Link className="text-link text-link-light" href="/services">
-            {copy.about.allServices} <span aria-hidden="true">↗</span>
+            {copy.about.allServices} <ArrowIcon direction="diagonal" />
           </Link>
         </div>
         <div className="about-service-tags">
@@ -105,7 +107,7 @@ export default function AboutPage() {
               <Link className="about-service-tag" href="/contact">
                 <span>{service.number}</span>
                 <strong>{language === "ar" ? service.arabicTitle : service.title}</strong>
-                <span aria-hidden="true">↗</span>
+                <ArrowIcon direction="diagonal" className="about-service-arrow" />
               </Link>
             </Reveal>
           ))}
@@ -118,9 +120,9 @@ export default function AboutPage() {
           <h2>{copy.about.socialTitle}</h2>
         </Reveal>
         <a className="instagram-follow" href={siteDetails.instagramUrl} target="_blank" rel="noreferrer">
-          <span className="instagram-mark" aria-hidden="true">◎</span>
+          <span className="instagram-mark" aria-hidden="true"><FiInstagram /></span>
           <span><strong>{siteDetails.instagramHandle}</strong><small>{copy.home.followersPosts}</small></span>
-          <span className="instagram-follow-arrow" aria-hidden="true">↗</span>
+          <ArrowIcon direction="diagonal" className="instagram-follow-arrow" />
         </a>
       </section>
 
@@ -128,7 +130,7 @@ export default function AboutPage() {
         <p className="eyebrow"><span /> {copy.about.ctaEyebrow}</p>
         <h2>{copy.about.ctaTitle}</h2>
         <Link className="button button-accent" href="/contact">
-          {copy.about.contact} <span aria-hidden="true">↗</span>
+          {copy.about.contact} <ArrowIcon direction="diagonal" />
         </Link>
       </section>
 

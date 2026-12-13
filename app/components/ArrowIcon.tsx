@@ -1,15 +1,20 @@
+import { FiArrowDown, FiArrowRight, FiArrowUpRight } from "react-icons/fi";
+
 type ArrowIconProps = {
-  diagonal?: boolean;
+  direction?: "right" | "diagonal" | "down";
+  className?: string;
 };
 
-export default function ArrowIcon({ diagonal = false }: ArrowIconProps) {
-  return diagonal ? (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M5 15 15 5M6 5h9v9" />
-    </svg>
-  ) : (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M3.5 10h12m-5-5 5 5-5 5" />
-    </svg>
-  );
+const icons = {
+  right: FiArrowRight,
+  diagonal: FiArrowUpRight,
+  down: FiArrowDown,
+};
+
+export default function ArrowIcon({
+  direction = "right",
+  className,
+}: ArrowIconProps) {
+  const Icon = icons[direction];
+  return <Icon className={className} aria-hidden="true" focusable="false" />;
 }

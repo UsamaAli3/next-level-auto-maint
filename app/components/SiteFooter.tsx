@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { getWhatsAppUrl, siteDetails } from "../lib/site";
 import { useLanguage } from "../lib/language";
+import ArrowIcon from "./ArrowIcon";
 import BrandMark from "./BrandMark";
 
 export default function SiteFooter() {
@@ -21,10 +22,12 @@ export default function SiteFooter() {
         </div>
         <p className="footer-tagline">{copy.footer.tagline}</p>
         <div className="footer-contact">
-          <Link href="/about">{copy.footer.about} <span aria-hidden="true">↗</span></Link>
-          <Link href="/services">{copy.footer.services} <span aria-hidden="true">↗</span></Link>
-          <Link href="/contact">{copy.footer.contact} <span aria-hidden="true">↗</span></Link>
-          <a href={getWhatsAppUrl(message)} target="_blank" rel="noreferrer">{copy.footer.whatsapp} <span aria-hidden="true">↗</span></a>
+          <Link href="/about">{copy.footer.about} <ArrowIcon direction="diagonal" /></Link>
+          <Link href="/services">{copy.footer.services} <ArrowIcon direction="diagonal" /></Link>
+          <Link href="/contact">{copy.footer.contact} <ArrowIcon direction="diagonal" /></Link>
+          <a href={getWhatsAppUrl(message)} target="_blank" rel="noreferrer">
+            {copy.footer.whatsapp} <ArrowIcon direction="diagonal" />
+          </a>
         </div>
       </div>
       <div className="footer-bottom">

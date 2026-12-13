@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import { FiMenu, FiPhone, FiX } from "react-icons/fi";
 import { siteDetails } from "../lib/site";
 import { useLanguage } from "../lib/language";
 import BrandMark from "./BrandMark";
@@ -61,9 +62,7 @@ export default function SiteHeader() {
       <div className="header-actions">
         <a className="header-call" href={`tel:${siteDetails.phoneNumbers[0].international}`}>
           <span className="header-call-icon" aria-hidden="true">
-            <svg viewBox="0 0 20 20" fill="none">
-              <path d="M5.2 2.8h2.3l1.2 3.1-1.6 1.5a12 12 0 0 0 5.5 5.5l1.5-1.6 3.1 1.2v2.3c0 .8-.7 1.5-1.5 1.5A13.2 13.2 0 0 1 3.7 4.3c0-.8.7-1.5 1.5-1.5Z" />
-            </svg>
+            <FiPhone />
           </span>
           <span className="header-call-copy">
             <span>{copy.nav.call}</span>
@@ -78,8 +77,7 @@ export default function SiteHeader() {
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
         >
-          <span />
-          <span />
+          {menuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
         </button>
       </div>
     </motion.header>

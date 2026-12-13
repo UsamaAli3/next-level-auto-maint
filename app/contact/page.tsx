@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { FiInstagram, FiMapPin, FiPhone } from "react-icons/fi";
+import ArrowIcon from "../components/ArrowIcon";
 import ContactForm from "../components/ContactForm";
 import Reveal from "../components/Reveal";
 import SiteFooter from "../components/SiteFooter";
@@ -38,17 +40,17 @@ export default function ContactPage() {
           <p className="eyebrow"><span /> {copy.contact.detailsEyebrow}</p>
           <h2>{copy.contact.detailsTitle}</h2>
           <a className="contact-address" href={siteDetails.mapUrl} target="_blank" rel="noreferrer">
-            <span className="contact-detail-icon" aria-hidden="true">⌖</span>
+            <span className="contact-detail-icon" aria-hidden="true"><FiMapPin /></span>
             <span>
               <small>{copy.contact.visitWorkshop}</small>
               <strong>{language === "ar" ? "المنطقة الصناعية ١٧" : copy.contact.area}</strong>
               <span>{copy.contact.city}</span>
               <span>{siteDetails.plusCode}</span>
             </span>
-            <span className="contact-detail-arrow" aria-hidden="true">↗</span>
+            <ArrowIcon direction="diagonal" className="contact-detail-arrow" />
           </a>
           <div className="contact-phones">
-            <span className="contact-detail-icon" aria-hidden="true">↗</span>
+            <span className="contact-detail-icon" aria-hidden="true"><FiPhone /></span>
             <div>
               <small>{copy.contact.callTeam}</small>
               {siteDetails.phoneNumbers.map((phone) => (
@@ -57,9 +59,9 @@ export default function ContactPage() {
             </div>
           </div>
           <a className="contact-social" href={siteDetails.instagramUrl} target="_blank" rel="noreferrer">
-            <span className="instagram-mark" aria-hidden="true">◎</span>
+            <span className="instagram-mark" aria-hidden="true"><FiInstagram /></span>
             <span><small>{copy.contact.followWork}</small><strong>{siteDetails.instagramHandle}</strong></span>
-            <span className="contact-detail-arrow" aria-hidden="true">↗</span>
+            <ArrowIcon direction="diagonal" className="contact-detail-arrow" />
           </a>
           <a
             className="contact-whatsapp-link"
@@ -71,7 +73,7 @@ export default function ContactPage() {
             target="_blank"
             rel="noreferrer"
           >
-            {copy.contact.whatsapp} <span aria-hidden="true">↗</span>
+            {copy.contact.whatsapp} <ArrowIcon direction="diagonal" />
           </a>
         </Reveal>
       </section>
@@ -79,7 +81,7 @@ export default function ContactPage() {
       <section className="contact-bottom">
         <p>{copy.contact.quickQuestion}</p>
         <Link className="text-link text-link-light" href={`tel:${siteDetails.phoneNumbers[0].international}`}>
-          {copy.contact.call} {siteDetails.phoneNumbers[0].display} <span aria-hidden="true">↗</span>
+          {copy.contact.call} {siteDetails.phoneNumbers[0].display} <ArrowIcon direction="diagonal" />
         </Link>
       </section>
 

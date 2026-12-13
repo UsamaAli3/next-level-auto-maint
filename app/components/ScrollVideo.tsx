@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FiInstagram } from "react-icons/fi";
 import SiteHeader from "./SiteHeader";
 import BlurText from "./BlurText";
+import ArrowIcon from "./ArrowIcon";
 import { getWhatsAppUrl, siteDetails } from "../lib/site";
 import { useLanguage } from "../lib/language";
 
@@ -218,10 +220,10 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
               target="_blank"
               rel="noreferrer"
             >
-              {copy.video.book} <span aria-hidden="true">↗</span>
+              {copy.video.book} <ArrowIcon direction="diagonal" />
             </a>
             <Link className="hero-secondary" href="/services">
-              {copy.video.explore} <span aria-hidden="true">↓</span>
+              {copy.video.explore} <ArrowIcon direction="down" />
             </Link>
           </div>
         </div>
@@ -237,7 +239,7 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
         </div>
         <div className="sequence-footer">
           <a className="hero-social" href={siteDetails.instagramUrl} target="_blank" rel="noreferrer">
-            <span className="instagram-mark" aria-hidden="true">◎</span>
+            <span className="instagram-mark" aria-hidden="true"><FiInstagram /></span>
             <span><strong>{siteDetails.instagramHandle}</strong><small>{copy.video.follow}</small></span>
           </a>
           <Link className="hero-scroll" href="/services">
@@ -245,7 +247,7 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
               <span className="scroll-indicator-fill" ref={progressRef} />
             </span>
             <span>{copy.video.viewServices}</span>
-            <span className="scroll-arrow" aria-hidden="true">↗</span>
+            <ArrowIcon direction="diagonal" className="scroll-arrow" />
           </Link>
           <span className="hero-arabic" dir="rtl" lang="ar">
             {siteDetails.arabicTagline}
