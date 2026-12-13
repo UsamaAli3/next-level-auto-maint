@@ -81,7 +81,6 @@ svg {
   border-radius: 0 0 32px 32px;
   background:
     linear-gradient(90deg, rgb(8 10 11 / 65%), rgb(8 10 11 / 15%)),
-    url("/images/shop-front.jpg") center 48% / cover,
     radial-gradient(ellipse at 53% 42%, #4b4d4d 0%, #232627 52%, #111314 100%);
 }
 

@@ -179,7 +179,6 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
           ref={videoRef}
           className={`sequence-video${isReady ? " is-ready" : ""}`}
           src={src}
-          poster="/images/shop-front.jpg"
           muted
           playsInline
           preload="auto"
