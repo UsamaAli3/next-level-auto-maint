@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import WhatsAppButton from "./components/WhatsAppButton";
+import SiteIntroProvider from "./components/SiteIntroProvider";
 import { LanguageProvider } from "./lib/language";
 
 const geistSans = Geist({
@@ -37,8 +38,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <LanguageProvider>
-          {children}
-          <WhatsAppButton />
+          <SiteIntroProvider>
+            {children}
+            <WhatsAppButton />
+          </SiteIntroProvider>
         </LanguageProvider>
       </body>
     </html>

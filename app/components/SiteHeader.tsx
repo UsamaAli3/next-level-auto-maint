@@ -34,7 +34,7 @@ export default function SiteHeader() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
     >
-      <BrandMark label={copy.nav.brandHome} />
+      <BrandMark label={copy.nav.brandHome} animateLogo />
       <nav
         className={`hero-nav${menuOpen ? " hero-nav-open" : ""}`}
         id="primary-navigation"

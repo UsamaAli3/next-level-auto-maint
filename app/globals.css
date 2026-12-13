@@ -66,6 +66,176 @@ svg {
   display: block;
 }
 
+.brand-logo-frame {
+  position: relative;
+  display: block;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 50%;
+  background: #080909;
+}
+
+.brand-logo-frame .brand-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.site-loader {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgb(66 35 31 / 34%), transparent 48%),
+    #101112;
+  color: var(--white);
+  touch-action: none;
+}
+
+.site-loader-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+.site-loader-logo-frame {
+  width: clamp(76px, 21vw, 104px);
+  height: clamp(76px, 21vw, 104px);
+  border-color: rgb(255 255 255 / 20%);
+  box-shadow:
+    0 0 0 8px rgb(255 255 255 / 3%),
+    0 22px 70px rgb(0 0 0 / 48%),
+    0 0 55px rgb(211 65 50 / 18%);
+  isolation: isolate;
+}
+
+.site-loader-logo-reflection {
+  position: absolute;
+  z-index: 1;
+  inset: -35%;
+  background: linear-gradient(
+    112deg,
+    transparent 39%,
+    rgb(255 255 255 / 8%) 45%,
+    rgb(245 170 145 / 76%) 50%,
+    rgb(211 65 50 / 85%) 53%,
+    transparent 61%
+  );
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 46%, transparent 73%);
+  mask-image: radial-gradient(ellipse at center, #000 46%, transparent 73%);
+  pointer-events: none;
+  transform: translateX(-120%) rotate(14deg);
+  animation: site-loader-logo-reflection 1.5s 0.15s ease-in-out forwards;
+}
+
+.site-loader-wordmark {
+  text-align: center;
+}
+
+.site-loader-title {
+  position: relative;
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(18px, 4.8vw, 25px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.site-loader-title-base {
+  display: flex;
+  justify-content: center;
+  gap: 0.24em;
+}
+
+.site-loader-title .brand-level {
+  color: var(--red);
+}
+
+.site-loader-title-reflection {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: transparent;
+  background: linear-gradient(
+    100deg,
+    transparent 39%,
+    rgb(255 255 255 / 5%) 45%,
+    rgb(255 255 255 / 92%) 49%,
+    rgb(211 65 50 / 90%) 54%,
+    transparent 62%
+  );
+  background-clip: text;
+  background-position: 150% 0;
+  background-size: 230% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+  animation: site-loader-wordmark-reflection 1.6s 0.15s ease-in-out forwards;
+}
+
+.site-loader-progress {
+  position: absolute;
+  right: max(26px, env(safe-area-inset-right));
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  left: max(26px, env(safe-area-inset-left));
+  height: 1px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 13%);
+  transform-origin: left center;
+}
+
+.site-loader-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #9e2922, #ef6a55 55%, #f3d0b8);
+  transform-origin: left center;
+}
+
+@keyframes site-loader-logo-reflection {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%) rotate(14deg);
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(120%) rotate(14deg);
+  }
+}
+
+@keyframes site-loader-wordmark-reflection {
+  to {
+    background-position: -65% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader-logo-reflection,
+  .site-loader-title-reflection {
+    animation: none;
+  }
+}
+
 .video-sequence {
   position: relative;
   min-height: 100svh;
