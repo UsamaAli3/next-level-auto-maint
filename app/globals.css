@@ -93,7 +93,7 @@ svg {
 }
 
 .sequence-video {
-  z-index: -2;
+  z-index: 0;
   object-fit: cover;
   opacity: 0;
   transition: opacity 700ms ease;
@@ -104,11 +104,18 @@ svg {
 }
 
 .video-shade {
-  z-index: -1;
+  z-index: 1;
   background:
     linear-gradient(90deg, rgb(8 10 11 / 80%) 0%, rgb(8 10 11 / 59%) 36%, rgb(8 10 11 / 11%) 78%),
     linear-gradient(180deg, rgb(8 10 11 / 56%) 0%, transparent 28%, transparent 60%, rgb(8 10 11 / 64%) 100%);
   pointer-events: none;
+}
+
+.video-status,
+.sequence-topline,
+.hero-copy,
+.sequence-footer {
+  z-index: 2;
 }
 
 .video-status {

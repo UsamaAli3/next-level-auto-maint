@@ -96,6 +96,7 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
     };
 
     const onSeeked = () => {
+      setIsReady(true);
       updateOverlay();
       requestSeek();
     };
@@ -140,6 +141,9 @@ export default function ScrollVideo({ src, label }: ScrollVideoProps) {
     };
 
     const onMetadata = () => {
+      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        setIsReady(true);
+      }
       initializeScrollAnimation();
     };
 
