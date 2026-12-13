@@ -1,69 +1,129 @@
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
+import ArrowIcon from "./components/ArrowIcon";
+import Reveal from "./components/Reveal";
+import ScrollVideo from "./components/ScrollVideo";
+import SiteFooter from "./components/SiteFooter";
+import { siteDetails } from "./lib/site";
+import { useLanguage } from "./lib/language";
 
 export default function Home() {
+  const { language, copy } = useLanguage();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <ScrollVideo
+        src="/videos/scroll-video-scrub.mp4"
+        label={copy.video.label}
+      />
+
+      <section className="trust-strip" aria-label={copy.home.trustLabel}>
+        <div className="trust-item">
+          <span className="trust-icon instagram-symbol" aria-hidden="true">◎</span>
+          <span>
+            <strong>{copy.home.followers}</strong>
+            <small>{copy.home.followWork}</small>
+          </span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <span className="trust-divider" aria-hidden="true" />
+        <div className="trust-item">
+          <span className="trust-number">06</span>
+          <span>
+            <strong>{copy.home.detailCare}</strong>
+            <small>{copy.home.madeDrive}</small>
+          </span>
         </div>
-      </main>
-    </div>
+        <span className="trust-divider" aria-hidden="true" />
+        <div className="trust-item trust-location">
+          <span className="trust-icon" aria-hidden="true">⌖</span>
+          <span>
+            <strong>{copy.home.location}</strong>
+            <small>{copy.home.industrial}</small>
+          </span>
+        </div>
+        <a className="trust-link" href={siteDetails.mapUrl} target="_blank" rel="noreferrer">
+          {copy.home.directions} <ArrowIcon diagonal />
+        </a>
+      </section>
+
+      <section className="craft-section" id="our-standard">
+        <Reveal className="craft-image-wrap">
+          <Image
+            src="/images/service-detail.jpg"
+            alt={language === "ar" ? "لاند روفر ديفندر داخل ورشة نكست ليفل" : "Land Rover Defender in the Next Level workshop"}
+            fill
+            sizes="(max-width: 760px) 100vw, 48vw"
+            className="craft-image"
+          />
+          <span className="image-caption">{copy.home.imageCaption}</span>
+        </Reveal>
+        <Reveal className="craft-copy" delay={0.12}>
+          <p className="eyebrow"><span /> {copy.home.approach}</p>
+          <h2>{copy.home.craftTitle}</h2>
+          <p className="craft-description">{copy.home.craftDescription}</p>
+          <Link className="text-link text-link-light" href="/about">
+            {copy.home.meetUs} <ArrowIcon />
+          </Link>
+        </Reveal>
+      </section>
+
+      <section className="about-preview">
+        <Reveal className="about-preview-copy">
+          <p className="eyebrow eyebrow-dark"><span /> {copy.home.aboutEyebrow}</p>
+          <h2>{copy.home.aboutTitle}</h2>
+          <p>{copy.home.aboutDescription}</p>
+          <Link className="text-link" href="/about">{copy.home.ourStory} <ArrowIcon /></Link>
+        </Reveal>
+        <Link className="instagram-card" href={siteDetails.instagramUrl} target="_blank" rel="noreferrer">
+          <Image
+            src="/images/shop-front.jpg"
+            alt={language === "ar" ? "نكست ليفل لصيانة السيارات وسيارة ديفندر أمام الورشة في الشارقة" : "Next Level Auto Maint and a Defender outside the Sharjah workshop"}
+            fill
+            sizes="(max-width: 760px) 100vw, 50vw"
+            className="instagram-card-image"
+          />
+          <span className="instagram-card-shade" />
+          <span className="instagram-card-top">
+            <span className="instagram-mark" aria-hidden="true">◎</span>
+            <span>{copy.home.followAlong} <ArrowIcon diagonal /></span>
+          </span>
+          <span className="instagram-card-bottom">
+            <strong>{siteDetails.instagramHandle}</strong>
+            <small>{copy.home.followersPosts}</small>
+          </span>
+        </Link>
+      </section>
+
+      <section className="visit-section" id="visit">
+        <div className="visit-image">
+          <Image
+            src="/images/shop-front.jpg"
+            alt={language === "ar" ? "الواجهة الخارجية لورشة نكست ليفل لصيانة السيارات في الشارقة" : "Next Level Auto Maint workshop exterior in Sharjah"}
+            fill
+            sizes="(max-width: 760px) 100vw, 55vw"
+            className="visit-photo"
+          />
+          <span className="visit-image-label">{copy.home.industrial} · {copy.home.location}</span>
+        </div>
+        <Reveal className="visit-copy">
+          <p className="eyebrow"><span /> {copy.home.visitEyebrow}</p>
+          <h2>{copy.home.visitTitle}</h2>
+          <p className="visit-address">{copy.home.address}</p>
+          <div className="visit-actions">
+            <a className="button button-light" href={siteDetails.mapUrl} target="_blank" rel="noreferrer">
+              {copy.home.directionsButton} <ArrowIcon diagonal />
+            </a>
+            <Link className="visit-phone" href="/contact">
+              <span className="phone-icon" aria-hidden="true">↗</span>
+              <span><small>{copy.home.contactTeam}</small><strong>{copy.home.getInTouch}</strong></span>
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+
+      <SiteFooter />
+    </main>
   );
 }
