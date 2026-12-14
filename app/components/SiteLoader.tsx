@@ -22,6 +22,7 @@ export default function SiteLoader({ isVisible }: { isVisible: boolean }) {
           }}
         >
           <div className="site-loader-content">
+            <span className="site-loader-aura" aria-hidden="true" />
             <motion.div
               className="brand-logo-frame site-loader-logo-frame"
               layoutId={reduceMotion ? undefined : BRAND_LOGO_LAYOUT_ID}
