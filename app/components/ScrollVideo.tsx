@@ -192,6 +192,8 @@ export default function ScrollVideo({ src, mobileSrc, label }: ScrollVideoProps)
       ref={sectionRef}
       aria-label={label}
     >
+      <SiteHeader />
+
       <div className="video-stage" id="sequence" ref={stageRef}>
         <video
           ref={videoRef}
@@ -209,8 +211,6 @@ export default function ScrollVideo({ src, mobileSrc, label }: ScrollVideoProps)
             {copy.video.error}
           </div>
         )}
-
-        <SiteHeader />
 
         <div className="sequence-topline">
           <span>{copy.video.location}</span>
